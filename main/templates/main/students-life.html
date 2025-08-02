@@ -1,0 +1,219 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Student Life</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">Students Life</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Students Life Section -->
+    <section id="students-life" class="students-life section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-6 d-flex align-items-center" data-aos="fade-right" data-aos-delay="200">
+            <img src="{% static 'main/img/education/campus-1.webp' %}" class="img-fluid rounded" alt="Campus Life">
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="student-life-intro">
+              <h3>Vibrant Campus Experience</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce varius felis nec sem viverra, nec tincidunt felis mollis. Sed consectetur, est vel tincidunt imperdiet, magna urna bibendum magna, non fringilla dolor nunc non felis.</p>
+              <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Aenean lacinia bibendum nulla sed consectetur.</p>
+              <div class="mt-4">
+                <a href="#" class="btn btn-outline-primary">Explore Campus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-organizations mt-5 pt-4" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-center mb-4">Student Organizations &amp; Clubs</h3>
+          <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+              <div class="organization-card">
+                <div class="icon-box">
+                  <i class="bi bi-music-note-beamed"></i>
+                </div>
+                <h5>Music &amp; Performance</h5>
+                <p>Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Duis mollis, est non commodo luctus.</p>
+                <span class="badge">15+ Groups</span>
+              </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+              <div class="organization-card">
+                <div class="icon-box">
+                  <i class="bi bi-globe-americas"></i>
+                </div>
+                <h5>Cultural Organizations</h5>
+                <p>Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
+                <span class="badge">20+ Groups</span>
+              </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+              <div class="organization-card">
+                <div class="icon-box">
+                  <i class="bi bi-book"></i>
+                </div>
+                <h5>Academic Clubs</h5>
+                <p>Aenean lacinia bibendum nulla sed consectetur. Sed posuere consectetur est at lobortis. Donec id elit non mi.</p>
+                <span class="badge">25+ Clubs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="athletics-programs mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-center mb-4">Athletics &amp; Recreation</h3>
+
+          <div class="athletics-slider swiper init-swiper" data-aos="fade-up" data-aos-delay="300">
+            <script type="application/json" class="swiper-config">
+              {
+                "loop": true,
+                "speed": 600,
+                "autoplay": {
+                  "delay": 5000
+                },
+                "slidesPerView": 1,
+                "spaceBetween": 30,
+                "pagination": {
+                  "el": ".swiper-pagination",
+                  "type": "bullets",
+                  "clickable": true
+                },
+                "breakpoints": {
+                  "768": {
+                    "slidesPerView": 2
+                  },
+                  "992": {
+                    "slidesPerView": 3
+                  }
+                }
+              }
+            </script>
+            <div class="swiper-wrapper">
+              {% for testimonial in sl_testimonial%}
+              <div class="swiper-slide">
+                <div class="athletics-card">
+                  <img src="{{testimonial.image.url}}" class="img-fluid" loading="lazy" alt="{{testimonial.name}}">
+                  <div class="athletics-content">
+                    <h5>{{ testimonial.name }}</h5>
+                    <p>{{ testimonial.desc }}</p>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+              
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+
+        <div class="campus-facilities mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-center mb-4">Campus Facilities</h3>
+
+          <div class="row g-4">
+            {% for facilities in c_facilities %}
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+              <div class="facility-card">
+                <img src="{{ facilities.image.url }}" class="img-fluid" alt="{{ facilities.name }}">
+                <div class="facility-info">
+                  <h5>{{ facilities.name }}</h5>
+                  <p>{{ facilities.desc }}</p>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="support-services mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-center mb-4">Student Support Services</h3>
+
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="service-card">
+                <div class="icon-box">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h5>Health &amp; Wellness</h5>
+                <p>Cras mattis consectetur purus sit amet fermentum. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
+                <a href="#" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <div class="service-card">
+                <div class="icon-box">
+                  <i class="bi bi-briefcase"></i>
+                </div>
+                <h5>Career Services</h5>
+                <p>Maecenas sed diam eget risus varius blandit sit amet non magna. Integer posuere erat a ante venenatis dapibus posuere velit.</p>
+                <a href="#" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+              <div class="service-card">
+                <div class="icon-box">
+                  <i class="bi bi-universal-access"></i>
+                </div>
+                <h5>Accessibility Services</h5>
+                <p>Donec ullamcorper nulla non metus auctor fringilla. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
+                <a href="#" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-gallery mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-center mb-4">Student Life Gallery</h3>
+
+          <div class="row g-3">
+            {% for gallery in sl_gallery %}
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+              <a href="{{ gallery.image.url}}" class="gallery-item glightbox">
+                <img src="{{ gallery.image.url}}" class="img-fluid" loading="lazy" >
+                <div class="gallery-overlay">
+                  <i class="bi bi-plus-circle"></i>
+                </div>
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="cta-block mt-5 pt-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right" data-aos-delay="300">
+              <h3>Ready to Experience Student Life?</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce varius felis nec sem viverra, nec tincidunt felis mollis.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0" data-aos="fade-left" data-aos-delay="400">
+              <a href="#" class="btn btn-primary">Schedule a Visit</a>
+              <a href="#" class="btn btn-outline-primary ms-2">Contact Us</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Students Life Section -->
+
+  </main>
+
+{% endblock %}
